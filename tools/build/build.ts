@@ -188,7 +188,8 @@ export const DmTarget = new Juke.Target({
   ],
   inputs: [
     '_maps/map_files/generic/**',
-    'maps/**/*.dm',
+    'maps/**',
+    //  'maps/**/*.dm',
     'code/**',
     'html/**',
     'icons/**',
@@ -336,16 +337,14 @@ export const TgFontTarget = new Juke.Target({
 });
 
 export const MapMergePythonTarget = new Juke.Target({
-  inputs: ['tools/requirements.txt'],
+  inputs: ['dependencies.sh', 'tools/requirements.txt'],
   outputs: ['tools/.cache'],
   executes: async () => {
-    await Juke.exec('cmd.exe', [
-      '/c',
-      'call',
-      'tools/bootstrap/python.bat',
-      '-m',
-      'hooks.install',
-    ]);
+    if (process.platform === 'win32') {
+      await Juke.exec('cmd.exe', ['/c', 'call', 'tools/hooks/install.bat']);
+    } else {
+      await Juke.exec('sh', ['tools/hooks/install.sh']);
+    }
 
     fs.writeFileSync('tools/.cache', 'installed');
   },
@@ -355,14 +354,21 @@ export const TguiTarget = new Juke.Target({
   dependsOn: [BunTarget, BiomeInstallTarget],
   inputs: [
     'tgui/rspack.config.ts',
+    'tgui/bun.lock',
     'tgui/**/package.json',
     'tgui/packages/**/*.+(js|cjs|ts|tsx|jsx|scss)',
   ],
   outputs: [
     'tgui/public/tgui.bundle.css',
     'tgui/public/tgui.bundle.js',
+    'tgui/public/tgui.bundle.js.map',
+    'tgui/public/tgui-vendor.bundle.js',
+    'tgui/public/tgui-vendor.bundle.js.map',
+    'tgui/public/tgui-interfaces.bundle.js',
+    'tgui/public/tgui-interfaces.bundle.js.map',
     'tgui/public/tgui-panel.bundle.css',
     'tgui/public/tgui-panel.bundle.js',
+    'tgui/public/tgui-panel.bundle.js.map',
     'tgui/public/tgui-say.bundle.css',
     'tgui/public/tgui-say.bundle.js',
   ],

@@ -104,3 +104,145 @@
   lbnesquik:
   - maptweak: Southern Cross tiny tweak to the mail room
   - code_imp: Add a special task for compiling Southern Cross
+2026-11-15:
+  Kashargul:
+  - bugfix: some missing checks that exist upstream
+2026-11-16:
+  CHOMPStation2StaffMirrorBot:
+  - balance: Make it so you can make ATV's without osmium
+2026-11-17:
+  CHOMPStation2StaffMirrorBot:
+  - bugfix: Fires no longer runtime when put out by fire extinguisher
+  - bugfix: AIs updating single AI displays now properly update the image on them
+  - bugfix: MMIs no longer cause a runtime when you use jumpercables on a FBP
+  - bugfix: Tape recorder no longer runtimes when the tape is removed during recording
+  - bugfix: Translocators with fixed destinations now properly build the destination
+      selection menu when first used
+  - bugfix: Invisible trash "item" removed from random junk spawns
+  - bugfix: Simple doors now have the same delay before they can be closed when bumped,
+      as they do when clicked open
+  - bugfix: Carp swarm event now has proper announcement voice line
+  - bugfix: Singulos no longer consume bluespace cascade walls
+  - bugfix: slimes no longer spam messages when splashed by showers
+  - spellcheck: '"clamping bleders" type fixed'
+  - qol: Event managers can attack_hand buttons without runtimes
+  - balance: wirecutters now work as an auxiliary tool for clamping bleeders
+  - balance: Zaddat can no longer take photosensitivity and photodegeneration traits,
+      due to already having them inately
+  - balance: Lick wounds now works while weakened
+  - refactor: ancient and unused transport pod entirely recoded for future event use
+2026-11-21:
+  CHOMPStation2StaffMirrorBot:
+  - qol: Make it so ghost spawns work anywhere players can reach
+  Cerami:
+  - rscadd: Adds two new reagents to Succubus Bite
+  Lira:
+  - bugfix: Weedkiller kills instead of grows weeds.
+2026-11-22:
+  CHOMPStation2StaffMirrorBot:
+  - refactor: cameranet to SScameras
+  - bugfix: a crash with tgui data on UIs using parent_ui after the update
+  - rscadd: Adds a holidify window mapping helper
+  - bugfix: fixed wrong path for reinforced holiday windows
+  Cerami:
+  - qol: Adds aquatic movement to Kelpie simplemobs
+  Will:
+  - balance: Reduced the death explosion size of phoron spiders
+  - bugfix: Corrected a harddel with fires, updated fire destroy logic
+  - bugfix: Missing proper airlock electronic's access list
+  - refactor: Updates airlock electronics circuitboard to tgui
+  Will, Kash:
+  - refactor: Modernizes deletion overview ui
+  - code_imp: update tgui to tg
+2026-11-23:
+  Kashargul:
+  - bugfix: some runtimes
+  RexAnivius, Diana, Kash:
+  - image: added and modified centiborg sprites. Modifications include renaming the
+      dmis to "Centiborg", neck sprites to "throat", "sit" sprites to "rest".
+  - code_imp: updated robot_hats_offset.dm to include centiborg defines.
+  - code_imp: Adds size limiters for borgs. Only centiborgs have this for now (1.75x
+      resize max)
+  - rscadd: added centiborgs
+2026-11-24:
+  CHOMPStation2StaffMirrorBot:
+  - bugfix: soulcatcher sfx not saving for non capitalised bellies
+  - bugfix: capitalisation of a selected belly can be changed without triggering the
+      duplicate warning
+  - bugfix: fixed service and janitor dullahan taur sprite issues
+  - bugfix: a few runtimes in some very specific cases
+  - image: Fixed xenomorph tail (fully colourable, vwag) layering on south facing.
+  SilencedMP5A5:
+  - rscadd: four new mechanical enemies, Gewehrwolves, Bombspiders
+  - balance: tweaked the damage of a few projectiles
+2026-11-25:
+  CHOMPStation2StaffMirrorBot:
+  - balance: Halved range on EMP landmines. Still very dangerous to step on, but maintaining
+      good spacing now actually works.
+2026-11-26:
+  CHOMPStation2StaffMirrorBot:
+  - bugfix: slip timers nolonger try to delete un-deletable timers by making all slip-related
+      timers deletable
+  Kashargul:
+  - bugfix: legacy hook calls
+2026-11-27:
+  Guti:
+  - rscadd: Added marshmallows, graham crackers, and smores.
+  - bugfix: Fixed the crafting menu not using up food
+2026-11-29:
+  CHOMPStation2StaffMirrorBot:
+  - bugfix: lingering refs on soulcatcher linked bellies on delete
+  - bugfix: air alarm empty entries
+  - bugfix: Fix analyzers being missing in the autolathe
+  - qol: Add some small descriptions to the cyborg screen buttons.
+  - qol: Clarify that robot jaws can be used as crowbars.
+  - qol: Fluffed up and clarified some descriptions for cyborg items, particularly
+      on the engineering side.
+  - qol: Allow atmospheric pipes to be picked up by engineering and basic grippers.
+  - bugfix: Fixed a potential bug where you could attach a cyborg signaler to a bomb,
+      despite it being a 'mounted' item.
+  - sound: Added a sound for taking pictures as a silicon.
+  - code_imp: Rename the cyborg analyzer file to robot_analyzer.dm.
+  - code_imp: Some general cleaning of formatting I saw.
+  - qol: Make it clearer why things won't attach to mechs
+  - code_imp: Renamed equip_special to "special" from "core" regarding mecha defines.
+  - spellcheck: Minor improvements to mecha messages
+  - qol: ' Added more fluff to some mecha gear'
+  - code_imp: Add IsVehicle and IsMuleBot
+  - bugfix: juke build mapmerge install on linux
+  - rscadd: wyvern borgs
+  - qol: 'Made a bunch of things random at round start, including but not limited
+      to : Shower temps, gas heating defaults, and a few things more. Don''t scald
+      yourself in that shower!'
+  - qol: Minor description improvement.
+  Cerami:
+  - bugfix: Simplemobs can do grabs now.
+  - bugfix: NMe/NSay can redirect to the soulgem versions when you don't have a NIF.
+  Kashargul:
+  - bugfix: injector maker nulls being passed to stack use
+  Poojawa:
+  - qol: Gas meters have presets to enable better monitoring of Atmosia gas supplies
+      and ease of mapping
+  - maptweak: Atmosia for Tether, Stellar, and Groundbase have gotten the presets
+      installed
+  - bugfix: Tether station level airlocks were given generic ones, instead of main
+      distro monitoring meters
+  - bugfix: gas meters will send an actual value for 0 kPa instead of ommitting it
+      from the UI, as well as temperature readings now
+  - rscadd: s'mores can be printed, since the imitation products aren't the real deal
+      when printed and can't otherwise be crafted.
+  - image: Vasilissan (spider) and Rapala (Harpy) missing species trimmed shoes, suits,
+      and uniforms has been fixed
+  Will:
+  - bugfix: Alrunes no longer runtime every life tick in hot or cold air
+2026-11-30:
+  CHOMPStation2StaffMirrorBot:
+  - qol: robots can move belly contents back to the sleeper
+  - bugfix: negative temperatures for bellies not working
+  - bugfix: air control sensor console overflowing
+  - qol: adds filter to hide sensors with no data for air control sensor console
+  - code_imp: update tgui dependencies
+  - bugfix: hides robot modules when their robot area matches VR
+  SilencedMP5A5:
+  - balance: Made a few projectiles less punishing
+  - bugfix: Fixed the rocket and gewehrwolf wrecks examine text using the gygax wrecks
